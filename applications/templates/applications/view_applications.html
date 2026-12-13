@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Applications</title>
+    <link rel="stylesheet" href="{% static 'applications/style.css' %}">
+</head>
+<body>
+    <h1>All Job Applications</h1>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Applicant</th>
+            <th>Job Title</th>
+            <th>Company</th>
+            <th>Date Applied</th>
+            <th>Status</th>
+        </tr>
+
+        {% for application in applications %}
+        <tr>
+            <td>{{ application.user.full_name }}</td>
+            <td>{{ application.job.job_title }}</td>
+            <td>{{ application.job.company.company_name }}</td>
+            <td>{{ application.date_applied }}</td>
+            <td>{{ application.status }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No applications registered yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="{% url 'home' %}">Back to Dashboard</a>
+</body>
+</html>

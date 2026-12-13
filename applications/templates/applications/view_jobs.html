@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>View Jobs</title>
+    <link rel="stylesheet" href="{% static 'applications/style.css' %}">
+</head>
+<body>
+
+    <h1>Registered Jobs</h1>
+    <form method="GET">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search by job title or company"
+        value="{{ query }}"
+    >
+    <button type="submit">Search</button>
+    <a href="{% url 'view_jobs' %}">Clear Search</a>
+</form>
+<form method="GET">
+    <input
+        type="text"
+        name="location"
+        placeholder="Filter by location"
+        value="{{ location }}"
+    >
+    <button type="submit">Filter Location</button>
+</form>
+<form method="GET">
+    <label>Filter by Job Status</label>
+    <select name="status">
+        <option value="">All Jobs</option>
+        <option value="Active" {% if status == 'Active' %}selected{% endif %}>Active</option>
+        <option value="Closed" {% if status == 'Closed' %}selected{% endif %}>Closed</option>
+    </select>
+    <button type="submit">Filter Status</button>
+</form>
+
+
+    <table>
+        <tr>
+            <th>Job Title</th>
+            <th>Company</th>
+            <th>Location</th>
+            <th>Salary</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for job in jobs %}
+        <tr>
+            <td>{{ job.job_title }}</td>
+            <td>{{ job.company.company_name }}</td>
+            <td>{{ job.location }}</td>
+            <td>{{ job.salary }}</td>
+            <td>{{ job.status }}</td>
+            <td>
+                <a href="{% url 'edit_job' job.id %}">Edit</a>
+                <a href="{% url 'delete_job' job.id %}">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No jobs registered yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p style="text-align:center;">
+        <a href="{% url 'home' %}">Back to Dashboard</a>
+    </p>
+
+</body>
+</html>

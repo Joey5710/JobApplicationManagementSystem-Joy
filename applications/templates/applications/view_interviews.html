@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Interviews</title>
+    <link rel="stylesheet" href="{% static 'applications/style.css' %}">
+</head>
+<body>
+    <h1>All Registered Interviews</h1>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Applicant</th>
+            <th>Job Title</th>
+            <th>Interview Date</th>
+            <th>Interview Type</th>
+            <th>Outcome</th>
+        </tr>
+
+        {% for interview in interviews %}
+        <tr>
+            <td>{{ interview.application.user.full_name }}</td>
+            <td>{{ interview.application.job.job_title }}</td>
+            <td>{{ interview.interview_date }}</td>
+            <td>{{ interview.interview_type }}</td>
+            <td>{{ interview.outcome }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No interviews registered yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="{% url 'home' %}">Back to Dashboard</a>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Job</title>
+    <link rel="stylesheet" href="{% static 'applications/style.css' %}">
+</head>
+<body>
+
+    <h1>Register a Job</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Job Title:</label>
+        <input type="text" name="job_title" required>
+        <br><br>
+
+        <label>Job Description:</label>
+        <textarea name="job_description" required></textarea>
+        <br><br>
+
+        <label>Location:</label>
+        <input type="text" name="location" required>
+        <br><br>
+
+        <label>Company:</label>
+        <select name="company" required>
+            {% for company in companies %}
+                <option value="{{ company.id }}">
+                    {{ company.company_name }}
+                </option>
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <label>Salary:</label>
+        <input type="number" name="salary" required>
+        <br><br>
+        <label>Job Status</label>
+<select name="status">
+    <option value="Active">Active</option>
+    <option value="Closed">Closed</option>
+</select>
+
+        <button type="submit">Save Job</button>
+
+    </form>
+
+</body>
+</html>

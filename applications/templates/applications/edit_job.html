@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Job</title>
+    <link rel="stylesheet" href="{% static 'applications/style.css' %}">
+</head>
+<body>
+
+    <h1>Edit Job Details</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Job Title</label>
+        <input type="text" name="job_title" value="{{ job.job_title }}" required>
+
+        <label>Job Description</label>
+        <textarea name="job_description" required>{{ job.job_description }}</textarea>
+
+        <label>Location</label>
+        <input type="text" name="location" value="{{ job.location }}" required>
+
+        <label>Company</label>
+        <select name="company" required>
+            {% for company in companies %}
+                <option value="{{ company.id }}"
+                    {% if company.id == job.company.id %}selected{% endif %}>
+                    {{ company.company_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Salary</label>
+        <input type="number" name="salary" value="{{ job.salary }}" required>
+        <label>Job Status</label>
+<select name="status">
+    <option value="Active" {% if job.status == 'Active' %}selected{% endif %}>Active</option>
+    <option value="Closed" {% if job.status == 'Closed' %}selected{% endif %}>Closed</option>
+</select>
+<br><br>
+
+        <button type="submit">Update Job</button>
+    </form>
+
+    <p style="text-align:center;">
+        <a href="{% url 'home' %}">Back to Dashboard</a>
+    </p>
+
+</body>
+</html>

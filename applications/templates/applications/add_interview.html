@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Interview</title>
+    <link rel="stylesheet" href="{% static 'applications/style.css' %}">
+</head>
+<body>
+    <h1>Register an Interview</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Application:</label>
+        <select name="application" required>
+            {% for application in applications %}
+                <option value="{{ application.id }}">
+                    {{ application.user.full_name }} - {{ application.job.job_title }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Interview Date:</label>
+        <input type="date" name="interview_date" required>
+
+        <br><br>
+
+        <label>Interview Type:</label>
+        <select name="interview_type" required>
+            <option value="Online">Online</option>
+            <option value="Physical">Physical</option>
+        </select>
+
+        <br><br>
+
+        <label>Outcome:</label>
+        <select name="outcome" required>
+            <option value="Pending">Pending</option>
+            <option value="Successful">Successful</option>
+            <option value="Unsuccessful">Unsuccessful</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Save Interview</button>
+    </form>
+</body>
+</html>

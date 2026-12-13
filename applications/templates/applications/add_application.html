@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Application</title>
+    <link rel="stylesheet" href="{% static 'applications/style.css' %}">
+</head>
+<body>
+    <h1>Register a Job Application</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>User:</label>
+        <select name="user" required>
+            {% for user in users %}
+                <option value="{{ user.id }}">{{ user.full_name }}</option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Job:</label>
+        <select name="job" required>
+            {% for job in jobs %}
+                <option value="{{ job.id }}">{{ job.job_title }}</option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Status:</label>
+        <select name="status" required>
+            <option value="Pending">Pending</option>
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Accepted">Accepted</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Save Application</button>
+    </form>
+</body>
+</html>

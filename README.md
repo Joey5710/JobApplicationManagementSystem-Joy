@@ -84,3 +84,5 @@ This project demonstrates practical skills in web development, database manageme
 
 ### Dashboard
 ![Full Job Application Management System Dashboard](screenshots/dashboard_full.png)
+### Company Management
+![Company Management](screenshots/companies.png)

@@ -16,5 +16,8 @@ urlpatterns = [
     path('view-users/', views.view_users, name='view_users'),
     path('edit-user/<int:user_id>/', views.edit_user, name='edit_user'),
     path('delete-user/<int:user_id>/', views.delete_user, name='delete_user'),
+    path('register-account/', views.register_account, name='register_account'),
+    path('login/', views.user_login, name='login'),
+    path('logout/', views.user_logout, name='logout'),
 
 ]

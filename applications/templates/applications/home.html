@@ -1,110 +1,212 @@
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
+
+<!DOCTYPE html><html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Job Application Management System</title>
-    <link rel="stylesheet" href="{% static 'applications/style.css' %}">
+    <link rel="stylesheet" href="{% static 'applications/style.css' %}"><style>
+    * {
+        box-sizing: border-box;
+    }
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background: #f4f6f9;
-            color: #333;
-        }
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f1f5f9;
+        color: #1e293b;
+    }
 
-        header {
-            background: #172554;
-            color: white;
-            padding: 25px;
-            text-align: center;
+    header {
+        background: linear-gradient(135deg, #172554, #2563eb);
+        color: white;
+        padding: 35px 20px;
+        text-align: center;
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 30px;
+    }
+
+    header p {
+        color: #dbeafe;
+        margin-bottom: 0;
+    }
+
+    nav {
+        background: #ffffff;
+        padding: 18px;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        box-shadow: 0 2px 8px #ddd;
+    }
+
+    nav a {
+        color: #1e3a8a;
+        text-decoration: none;
+        font-weight: bold;
+        padding: 10px 13px;
+        border-radius: 6px;
+    }
+
+    nav a:hover {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 35px 20px;
+    }
+
+    .welcome {
+        margin-bottom: 30px;
+    }
+
+    .welcome h2 {
+        color: #172554;
+        margin-bottom: 8px;
+    }
+
+    .welcome p {
+        color: #64748b;
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 22px;
+    }
+
+    .card {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        border-left: 5px solid #2563eb;
+    }
+
+    .card h3 {
+        color: #64748b;
+        font-size: 16px;
+        margin-top: 0;
+    }
+
+    .card p {
+        color: #172554;
+        font-size: 32px;
+        font-weight: bold;
+        margin-bottom: 0;
+    }
+
+    .section-title {
+        margin-top: 40px;
+        color: #172554;
+    }
+
+    .quick-links {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 18px;
+    }
+
+    .quick-links a {
+        background: white;
+        padding: 22px;
+        border-radius: 10px;
+        text-decoration: none;
+        color: #1e3a8a;
+        font-weight: bold;
+        box-shadow: 0 2px 8px #ddd;
+    }
+
+    .quick-links a:hover {
+        background: #dbeafe;
+    }
+
+    footer {
+        text-align: center;
+        padding: 22px;
+        background: #172554;
+        color: white;
+        margin-top: 50px;
+    }
+
+    @media (max-width: 600px) {
+        header h1 {
+            font-size: 23px;
         }
 
         nav {
-            background: #1e3a8a;
-            padding: 15px;
+            flex-direction: column;
             text-align: center;
         }
+    }
+</style>
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 15px;
-        }
-
-        .container {
-            padding: 30px;
-        }
-
-        .cards {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            flex: 1;
-            min-width: 180px;
-            box-shadow: 0 2px 8px #ddd;
-        }
-
-        h2 {
-            color: #172554;
-        }
-    </style>
-</head>
-
-<body>
-
-<header>
+</head><body><header>
     <h1>Job Application Management System</h1>
-    <p>Manage your job applications in one place</p>
-</header>
-
-<nav>
+    <p>Manage your jobs, companies, applications and interviews in one place.</p>
+</header><nav>
     <a href="#">Dashboard</a>
     <a href="{% url 'add_company' %}">Companies</a>
-    <a href="{% url 'add_job' %}">Jobs</a>
+    <a href="{% url 'add_job' %}">Add Jobs</a>
+    <a href="{% url 'view_jobs' %}">View Jobs</a>
     <a href="{% url 'add_application' %}">Applications</a>
     <a href="{% url 'view_applications' %}">View Applications</a>
     <a href="{% url 'add_interview' %}">Interviews</a>
     <a href="{% url 'view_interviews' %}">View Interviews</a>
     <a href="{% url 'register_user' %}">Register User</a>
     <a href="{% url 'view_users' %}">View Users</a>
-    <a href="{% url 'view_jobs' %}">View Jobs</a>
-</nav>
-
-<div class="container">
-
+<form method="POST" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
+</nav><div class="container"><div class="welcome">
     <h2>Dashboard Overview</h2>
-
-    <div class="cards">
-        <div class="card">
-            <h3>Total Applications</h3>
-            <p>{{total_applications}}</p>
-        </div>
-
-        <div class="card">
-            <h3>Companies</h3>
-            <p>{{total_companies}}</p>
-        </div>
-
-        <div class="card">
-            <h3>Interviews</h3>
-            <p>{{total_interviews}}</p>
-        </div>
-        <div class="card">
-    <h3>Total Jobs</h3>
-    <p>{{ total_jobs }}</p>
+    <p>Welcome to your Job Application Management System.</p>
 </div>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Applications</h3>
+        <p>{{ total_applications }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Companies</h3>
+        <p>{{ total_companies }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Interviews</h3>
+        <p>{{ total_interviews }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Jobs</h3>
+        <p>{{ total_jobs }}</p>
     </div>
 
 </div>
 
-</body>
+<h2 class="section-title">Quick Access</h2>
+
+<div class="quick-links">
+    <a href="{% url 'add_company' %}">+ Register Company</a>
+    <a href="{% url 'add_job' %}">+ Add New Job</a>
+    <a href="{% url 'add_application' %}">+ Add Application</a>
+    <a href="{% url 'add_interview' %}">+ Schedule Interview</a>
+    <a href="{% url 'view_jobs' %}">View All Jobs</a>
+    <a href="{% url 'view_applications' %}">View All Applications</a>
+</div>
+
+</div><footer>
+    <p>Job Application Management System | Developed by Joy Jepkurui Koech</p>
+</footer></body>
 </html>

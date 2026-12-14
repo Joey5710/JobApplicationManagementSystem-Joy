@@ -1,7 +1,12 @@
 from django.shortcuts import render, redirect
 from .models import Application, Company, Interview, Job,User
+from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.models import User as AuthUser
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
+@login_required
 def home(request):
     total_applications = Application.objects.count()
     total_jobs = Job.objects.count()
@@ -16,6 +21,7 @@ def home(request):
     }
 
     return render(request, 'applications/home.html', context)
+@login_required
 def add_company(request):
     if request.method == 'POST':
         company_name = request.POST.get('company_name')
@@ -33,6 +39,7 @@ def add_company(request):
         return redirect('home')
 
     return render(request, 'applications/add_company.html')
+@login_required
 def add_job(request):
     if request.method == 'POST':
         job_title = request.POST.get('job_title')
@@ -57,6 +64,7 @@ def add_job(request):
 
     companies = Company.objects.all()
     return render(request, 'applications/add_job.html', {'companies': companies})
+@login_required
 def add_application(request):
     if request.method == 'POST':
         user_id = request.POST.get('user')
@@ -81,6 +89,7 @@ def add_application(request):
         'users': users,
         'jobs': jobs
     })
+@login_required
 def add_interview(request):
     if request.method == 'POST':
         application_id = request.POST.get('application')
@@ -104,18 +113,21 @@ def add_interview(request):
     return render(request, 'applications/add_interview.html', {
         'applications': applications
     })
+@login_required
 def view_applications(request):
     applications = Application.objects.all()
 
     return render(request, 'applications/view_applications.html', {
         'applications': applications
     })
+@login_required
 def view_interviews(request):
     interviews = Interview.objects.all()
 
     return render(request, 'applications/view_interviews.html', {
         'interviews': interviews
     })
+@login_required
 def register_user(request):
     if request.method == 'POST':
         full_name = request.POST.get('full_name')
@@ -131,9 +143,11 @@ def register_user(request):
         return redirect('home')
 
     return render(request, 'applications/register_user.html')
+@login_required
 def view_users(request):
     users = User.objects.all()
     return render(request, 'applications/view_users.html', {'users': users})
+@login_required
 def edit_user(request, user_id):
     user = User.objects.get(id=user_id)
 
@@ -146,6 +160,7 @@ def edit_user(request, user_id):
         return redirect('view_users')
 
     return render(request, 'applications/edit_user.html', {'user': user})
+@login_required
 def delete_user(request, user_id):
     user = User.objects.get(id=user_id)
 
@@ -154,6 +169,7 @@ def delete_user(request, user_id):
         return redirect('view_users')
 
     return render(request, 'applications/delete_user.html', {'user': user})
+@login_required
 def edit_job(request, job_id):
     job = Job.objects.get(id=job_id)
     companies = Company.objects.all()
@@ -173,6 +189,7 @@ def edit_job(request, job_id):
         'job': job,
         'companies': companies
     })
+@login_required
 def view_jobs(request):
     query = request.GET.get('search', '')
     location = request.GET.get('location', '')
@@ -198,6 +215,7 @@ def view_jobs(request):
         'location': location,
         'status': status
     })
+@login_required
 def delete_job(request, job_id):
     job = Job.objects.get(id=job_id)
 
@@ -206,3 +224,60 @@ def delete_job(request, job_id):
         return redirect('view_jobs')
 
     return render(request, 'applications/delete_job.html', {'job': job})
+def register_account(request):
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        email = request.POST.get('email')
+        password = request.POST.get('password')
+        confirm_password = request.POST.get('confirm_password')
+
+        if password != confirm_password:
+            messages.error(request, 'Passwords do not match.')
+            return redirect('register_account')
+
+        if AuthUser.objects.filter(username=username).exists():
+            messages.error(request, 'Username already exists.')
+            return redirect('register_account')
+
+        if AuthUser.objects.filter(email=email).exists():
+            messages.error(request, 'Email already exists.')
+            return redirect('register_account')
+
+        AuthUser.objects.create_user(
+            username=username,
+            email=email,
+            password=password
+        )
+
+        messages.success(request, 'Account created. You can now log in.')
+        return redirect('login')
+
+    return render(request, 'applications/register.html')
+
+
+def user_login(request):
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        user = authenticate(
+            request,
+            username=username,
+            password=password
+        )
+
+        if user is not None:
+            login(request, user)
+            return redirect('home')
+
+        messages.error(request, 'Invalid username or password.')
+
+    return render(request, 'applications/login.html')
+
+
+def user_logout(request):
+    if request.method == 'POST':
+        logout(request)
+        return redirect('login')
+
+    return redirect('home')

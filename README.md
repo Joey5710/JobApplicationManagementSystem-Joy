@@ -80,3 +80,7 @@ Jomo Kenyatta University of Agriculture and Technology (JKUAT)
 Project Purpose
 
 This project demonstrates practical skills in web development, database management, Python programming, authentication, and software development using Django.
+## Screenshots
+
+### Dashboard
+![Job Application Management System Dashboard](screenshots/dashboard.png)

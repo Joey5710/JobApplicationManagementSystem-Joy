@@ -83,4 +83,4 @@ This project demonstrates practical skills in web development, database manageme
 ## Screenshots
 
 ### Dashboard
-![Job Application Management System Dashboard](screenshots/dashboard.png)
+![Full Job Application Management System Dashboard](screenshots/dashboard_full.png)

@@ -2,7 +2,7 @@ Job Application Management System
 
 Project Overview
 
-The Job Application Management System is a web-based application developed using Python and Django. It helps manage job opportunities, companies, job applications, interviews, and system users in one place.
+The Job Application Management System is a web-based application designed to simplify the recruitment process by connecting job seekers ,companies and administrators through one platform. 
 
 Features
 
